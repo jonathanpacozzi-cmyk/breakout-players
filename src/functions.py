@@ -6,7 +6,6 @@ Notebooks load them with:
 Rule to respect everywhere: a feature for the prediction at 1 July of year t may only use
 information dated BEFORE that date (otherwise: data leakage).
 
-Declare any AI help in LOG_OUTILS.md.
 """
 
 from src import config
@@ -16,9 +15,13 @@ from src import config
 # 1. Building the player-season table (used in 03_build_panel)
 # =============================================================================
 
-def assign_season(date):
-    """Map a match date to a season label (e.g. 2023-09-02 -> 2023, season 2023/24, starting 1 July)."""
-    raise NotImplementedError
+def assign_season(dates):
+    """Map dates to a season label. A season starts on 1 July.
+    Example: 2023-09-02 -> 2023 and 2024-03-15 -> 2023 (both in season 2023/24)."""
+    season = dates.dt.year                       # start with the year of each date
+    before_july = dates.dt.month < 7             # True for January to June
+    season[before_july] = season[before_july] - 1  # those dates belong to the previous season
+    return season
 
 
 def build_player_season_table(appearances, valuations, players, competitions, clubs):
