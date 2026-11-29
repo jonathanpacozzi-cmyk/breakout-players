@@ -10,7 +10,7 @@ players will see their market value at least double during the following season?
 | Folder / file | Content |
 |---|---|
 | `notebooks/` | One notebook per stage, run in order (see below) |
-| `src/` | Python modules shared by the notebooks (`config.py`, `features.py`, `evaluation.py`) |
+| `src/` | Code shared by the notebooks: `config.py` (paths, breakout thresholds, seasons) and `functions.py` (all project functions) |
 | `data/raw/` | Raw CSV files (not stored in the repository, see "Getting the data") |
 | `data/processed/` | Cleaned tables produced by the notebooks |
 | `figures/`, `tables/` | Every figure and table of the paper, produced by the notebooks |
@@ -22,8 +22,8 @@ players will see their market value at least double during the following season?
 | # | Notebook | Stage |
 |---|---|---|
 | 1 | `01_get_data.ipynb` | Obtain the raw data |
-| 2 | `02_build_panel.ipynb` | Clean and build the player-season table |
-| 3 | `03_target_eda.ipynb` | Define the target, explore the data |
+| 2 | `02_explore_data.ipynb` | Explore the raw data, first test of the target |
+| 3 | `03_build_panel.ipynb` | Clean and build the player-season table (features and target) |
 | 4 | `04_baseline.ipynb` | Baseline rule and logistic regression |
 | 5 | `05_models.ipynb` | Comparison of the classification methods |
 | 6 | `06_results.ipynb` | Scout test, feature importance, final figures and tables |

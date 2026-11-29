@@ -7,11 +7,13 @@ DATA_PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "figures"
 TABLES = ROOT / "tables"
 
-# --- Definition of a "breakout" (PROVISIONAL: check how many breakouts each season gives before fixing) ---
+# --- Definition of a "breakout" ---
+# A player-season is a breakout if, one season later, the market value
+# has at least doubled AND reaches at least 5 million euros.
+# No minimum starting value: players who come "from nowhere" are kept on purpose.
 REFERENCE_DATE = (7, 1)          # (month, day): last valuation known before 1 July each year
-MIN_START_VALUE = 1_000_000      # EUR: ignore players valued below this at the start
-GROWTH_FACTOR = 2.0              # value must at least double...
-MIN_ABSOLUTE_GAIN = 5_000_000    # EUR: ...and gain at least this much
+GROWTH_FACTOR = 2.0              # next value >= GROWTH_FACTOR * current value...
+MIN_NEXT_VALUE = 5_000_000       # EUR: ...and next value >= MIN_NEXT_VALUE
 
 # --- Temporal split (PROVISIONAL: depends on the seasons available once the panel is built) ---
 TRAIN_LAST_SEASON = None
